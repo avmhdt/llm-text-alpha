@@ -6,11 +6,9 @@
 
 | | |
 |---|---|
-| Track | Quant Researcher |
 | Estimated effort | 6–8 weeks |
 | Stack | Python, PyTorch, Transformers, LLM APIs |
 | Data cost | Free → Paid |
-| Strongest for | Systematic equity, data-science-heavy funds |
 
 ## Summary
 
@@ -44,7 +42,7 @@ A null result, reported with the evidence, is the outcome.
 - [x] Event-study plots with confidence bands for each method. LM, FinBERT, the Haiku 5.5 LLM and SUE, each with t and firm-bootstrap 95% bands (`reports/figures/event_study_*`). (FR-16, AC-W-02)
 - [x] An ablation table comparing dictionary, FinBERT and LLM on the same events. 20,110 identical events, every single scorer and combination, with CAR spread, IC, controlled coefficient, net alpha and cost per signal (`reports/tables/ablation.md`). (FR-19, AC-W-03)
 
-### Impresses hirers
+### Depth
 
 - [ ] Incremental alpha over SUE and known factors with t > 3, net of costs. **Not met.** The pre-registered test (Haiku 5.5 after its cutoff, H = 5, net of 1x costs, FF5 + UMD + PEAD) gives t = −0.51 over 60 days. No scorer has positive net alpha on the full sample either (`reports/tables/portfolio_alpha.md`). (FR-18, AC-H-01)
 - [x] A contamination analysis: performance before vs after the model cutoff and with masked text, showing how much apparent alpha disappears. Result: no model shows measurable apparent alpha to lose. Every DiD against LM and FinBERT contains zero. The models recognize most companies from masked text, and remember the reported quarter of pre-cutoff filings but not returns (`reports/tables/contamination*.md`). (AC-H-02)

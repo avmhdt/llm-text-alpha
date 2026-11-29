@@ -2,7 +2,7 @@
 
 ## Timestamps and the timestamp gate
 
-This section answers the interview question in section 17 of the spec: why acceptance time rather than filing date, and what happens to a filing accepted at 16:05 ET.
+This section answers two questions: why use acceptance time rather than filing date, and what happens to a filing accepted at 16:05 ET?
 
 ### Event time (DQ-01)
 

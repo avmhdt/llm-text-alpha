@@ -5,7 +5,7 @@ against returns. Its commit SHA goes into `params_json` of every later contamina
 (AC-H-07). Anything evaluated that this file does not name is exploratory and is labelled
 that way in the memo.
 
-Registered 2026-11-04, at the end of M4, by the build agent. The owner may edit it, but only
+Registered 2026-11-04, at the end of M4. The owner may edit it, but only
 in a commit that comes before the first post-cutoff evaluation. Later changes go in an
 "Amendments" section with their date and reason, and do not replace the original text.
 

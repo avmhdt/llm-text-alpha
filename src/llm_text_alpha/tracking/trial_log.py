@@ -67,7 +67,7 @@ def git_sha(log_path: Path) -> str:
 
     The log itself and the generated outputs under ``results/`` and ``reports/`` do not
     count: an evaluation rewrites its own tables, which would otherwise mark every later
-    run in the same session dirty.
+    run before the next commit dirty.
     """
 
     def git(*args: str) -> str:
