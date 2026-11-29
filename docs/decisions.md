@@ -6,8 +6,8 @@ Owner decisions copied from `D:\trading-strategy-brainstorm\DECISIONS.md` on 202
 
 ### Plan and merging
 
-- **Scope:** project 5 of 15, for researcher and developer job applications, built a few at a time with no fixed date. Third batch, started 2026-11-03, with `event-driven-backtester`, `stat-arb-pairs` and `regime-portfolio-construction`.
-- **Merging:** agents push feature branches and open PRs. PRs merge with `gh pr merge --auto --squash` as `avmhdt` once CI is green. Branch protection and auto-merge are turned on once CI exists (M1).
+- **Scope:** built in milestones with no fixed date, starting 2026-11-03, alongside the related repos `event-driven-backtester`, `stat-arb-pairs` and `regime-portfolio-construction`.
+- **Merging:** work lands through feature branches and PRs. PRs merge with `gh pr merge --auto --squash` as `avmhdt` once CI is green. Branch protection and auto-merge are turned on once CI exists (M1).
 - **Dependencies:** `equity-factor-pipeline` (done, M1 to M7) supplies the `eqpit` data layer through a git install. `backtest-overfitting-lab` owns trial-log contract v1.0 and the Deflated Sharpe code.
 
 ### Identity and access
@@ -23,10 +23,10 @@ Owner decisions copied from `D:\trading-strategy-brainstorm\DECISIONS.md` on 202
   - Base URL `https://api.sharadar.com/v1.0`, key in `SHARADAR_API_KEY`, sent in the `x-api-key` header so it stays out of URLs and logs.
   - Tables `stocks` (SEP), `funds` (SFP), `fundamentals` (SF1), `tickers`, `actions`. Bulk zips with `years=full`.
   - `actions` has no delisting-return field.
-- **Licence:** Personal Use License. Sharadar replied in writing on 2026-10-31 that public code, aggregate results, job applications, aggregate cross-checks and hosted coding tools are allowed. Publishing stays aggregate-only, with no security-level data.
+- **Licence:** Personal Use License. Sharadar replied in writing on 2026-10-31 that public code, aggregate results and aggregate cross-checks are allowed. Publishing stays aggregate-only, with no security-level data.
 - **D-05 local model:** Llama 3.1 8B Instruct; the owner's Hugging Face access was granted 2026-10-31. Llama 4 isn't suitable: its cutoff is later (August 2024) and it is too large for this CPU-only PC.
 - **D-08 Tiingo:** not approved. GDELT is the only news source.
-- **P-14 Loughran-McDonald Master Dictionary (ruling 2026-11-03):** "Use it now". SRAF's page says the word lists are "free for use in academic research" and that commercial use needs a licence from the authors. The owner treats this project as personal research under those terms. The owner downloads `Loughran-McDonald_MasterDictionary_1993-2025.csv` from sraf.nd.edu and accepts the terms; agents do not download it. `lta data lm-dict --path` installs it under `DATA_ROOT/raw/lm/`. The file is never committed or redistributed, and only aggregate results are published. Cited as Loughran, T. and McDonald, B. (2011), "When Is a Liability Not a Liability? Textual Analysis, Dictionaries, and 10-Ks", Journal of Finance 66(1), with the Master Dictionary from the Notre Dame Software Repository for Accounting and Finance (sraf.nd.edu).
+- **P-14 Loughran-McDonald Master Dictionary (ruling 2026-11-03):** "Use it now". SRAF's page says the word lists are "free for use in academic research" and that commercial use needs a licence from the authors. The owner treats this project as personal research under those terms. The owner downloads `Loughran-McDonald_MasterDictionary_1993-2025.csv` from sraf.nd.edu and accepts the terms; no build script downloads it. `lta data lm-dict --path` installs it under `DATA_ROOT/raw/lm/`. The file is never committed or redistributed, and only aggregate results are published. Cited as Loughran, T. and McDonald, B. (2011), "When Is a Liability Not a Liability? Textual Analysis, Dictionaries, and 10-Ks", Journal of Finance 66(1), with the Master Dictionary from the Notre Dame Software Repository for Accounting and Finance (sraf.nd.edu).
 - **FinBERT CPU run (ruling 2026-11-03):** at most 8 torch threads. It pauses while the crypto recorder's ingest p99 is elevated: `scripts/recorder_guard.sh` reads `lob record status` every 5 minutes, stops FinBERT and corpus builds when any venue's `ingest_us_p99` exceeds 1,200 us on two readings in a row, and resumes them once every venue is under 1,000 us. The recorder's ops log puts its normal p99 under 1 ms.
 
 ### Money
