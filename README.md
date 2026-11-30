@@ -4,12 +4,6 @@
 
 **Status:** complete (M1–M7). This README is the research memo. Every number in it comes from a table in [`reports/tables/`](reports/tables) that `lta repro --offline` rebuilds byte for byte. Choices made along the way are in [docs/decisions.md](docs/decisions.md).
 
-| | |
-|---|---|
-| Estimated effort | 6–8 weeks |
-| Stack | Python, PyTorch, Transformers, LLM APIs |
-| Data cost | Free → Paid |
-
 ## Summary
 
 On 44,464 earnings press releases (8-K Item 2.02) from large US companies, 2016–2026:
